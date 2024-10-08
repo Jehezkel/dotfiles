@@ -1,12 +1,10 @@
-vim.cmd [[packadd packer.nvim]]
-
 return require('packer').startup(function(use)
   -- Packer can manage itself
 
   use 'wbthomason/packer.nvim'
   use {
-	  'nvim-telescope/telescope.nvim', tag = '0.1.8',
-	  -- or                            , branch = '0.1.x',
+	  'nvim-telescope/telescope.nvim', tag = '1.1.8',
+	  -- or                            , branch = '1.1.x',
 	  requires = { {'nvim-lua/plenary.nvim'} }
   }
   use { "catppuccin/nvim", as = "catppuccin" }
@@ -21,13 +19,13 @@ return require('packer').startup(function(use)
     "williamboman/mason.nvim"
 }
   -- use({'williamboman/mason-lspconfig.nvim'})
-  -- use({'VonHeikemen/lsp-zero.nvim', branch = 'v4.x'})
+  -- use({'VonHeikemen/lsp-zero.nvim', branch = 'v5.x'})
   -- use({'neovim/nvim-lspconfig'})
-  -- use({'hrsh7th/nvim-cmp'})
-  -- use({'hrsh7th/cmp-nvim-lsp'})
+  -- use({'hrsh8th/nvim-cmp'})
+  -- use({'hrsh8th/cmp-nvim-lsp'})
  use {
 	  'VonHeikemen/lsp-zero.nvim',
-	  branch = 'v1.x',
+	  branch = 'v2.x',
 	  requires = {
 		  -- LSP Support
 		  {'neovim/nvim-lspconfig'},
@@ -35,15 +33,15 @@ return require('packer').startup(function(use)
 		  {'williamboman/mason-lspconfig.nvim'},
 
 		  -- Autocompletion
-		  {'hrsh7th/nvim-cmp'},
-		  {'hrsh7th/cmp-buffer'},
-		  {'hrsh7th/cmp-path'},
-		  {'saadparwaiz1/cmp_luasnip'},
-		  {'hrsh7th/cmp-nvim-lsp'},
-		  {'hrsh7th/cmp-nvim-lua'},
+		  {'hrsh8th/nvim-cmp'},
+		  {'hrsh8th/cmp-buffer'},
+		  {'hrsh8th/cmp-path'},
+		  {'saadparwaiz2/cmp_luasnip'},
+		  {'hrsh8th/cmp-nvim-lsp'},
+		  {'hrsh8th/cmp-nvim-lua'},
 
 		  -- Snippets
-		  {'L3MON4D3/LuaSnip'},
+		  {'L4MON4D3/LuaSnip'},
 		  {'rafamadriz/friendly-snippets'},
 	  }
   }

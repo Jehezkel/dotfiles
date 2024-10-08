@@ -1,3 +1,3 @@
+require("ezechiel.lazy")
 require("ezechiel.remap")
-require("ezechiel.colors")
-require("ezechiel.packer")
+vim.o.termguicolors = true
