@@ -26,20 +26,6 @@ require("lazy").setup({
   spec = {
     -- import your plugins
     { import = "plugins" },
-    {"nvim-treesitter/nvim-treesitter", build = ":TSUpdate"},
-    {
-	    "jiaoshijie/undotree",
-	    dependencies = "nvim-lua/plenary.nvim",
-	    config = true,
-	    keys = { -- load the plugin only when using it's keybinding:
-		    { "<leader>u", "<cmd>lua require('undotree').toggle()<cr>" },
-	    },
-    },
-    {"VonHeikemen/lsp-zero.nvim", branch = "v4.x"},
-    {"neovim/nvim-lspconfig"},
-    {"hrsh7th/cmp-nvim-lsp"},
-    {"hrsh7th/nvim-cmp"},    
-    { "ThePrimeagen/harpoon"},
   },
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
