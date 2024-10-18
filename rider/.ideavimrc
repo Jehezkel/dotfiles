@@ -1,0 +1,96 @@
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+" You can find a list of commands here: https://jb.gg/h38q75
+" Find more examples here: https://jb.gg/share-ideavimrc
+
+
+"" -- Suggested options --
+" Show a few lines of context around the cursor. Note that this makes the
+" text scroll if you mouse-click near the start or end of the window.
+set scrolloff=5
+
+" Do incremental searching.
+set incsearch
+
+" Don't use Ex mode, use Q for formatting.
+map Q gq
+
+" --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
+
+" Highlight copied text
+Plug 'machakann/vim-highlightedyank'
+" Commentary plugin
+Plug 'tpope/vim-commentary'
+
+
+"" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
+"" Map \r to the Reformat Code action
+"map \r <Action>(ReformatCode)
+
+"" Map <leader>d to start debug
+"map <leader>d <Action>(Debug)
+
+"" Map \b to toggle the breakpoint on the current line
+"map \b <Action>(ToggleLineBreakpoint)
+let mapleader = " "
+set nu
+set relativenumber
+set commentary
+ 
+nmap gd <Action>(GotoDeclaration)
+nmap gt <Action>(GotoTypeDeclaration)
+nmap gi <Action>(GotoImplementation)
+nmap gr <Action>(FindUsages)
+nmap ge <Action>(ReSharperGotoNextErrorInSolution)
+ 
+nmap <leader>rn <Action>(RenameElement)
+nmap <leader>ca <Action>(ShowIntentionActions)
+nmap K <Action>(ShowHoverInfo)
+nmap <leader>f <Action>(ReformatCode)
+nmap <leader>pv <Action>(GotoFile)
+nmap <leader>pf <Action>(FindInPath)
+
+nmap <leader>pp <Action>(ViewNavigationBar)
+nmap <leader>nf <Action>(NewElement)
+ 
+nmap <leader>of <action>(FileStructurePopup)
+ 
+nmap <leader>rd <Action>(Debug)
+nmap <leader>c <Action>(Stop)
+nmap <leader>sr <Action>(RebuildSolutionAction)
+ 
+" page down && center cursor
+nnoremap <C-U> <C-U>zz
+nnoremap <C-D> <C-D>zz
+ 
+" indent and stay in visual
+vnoremap > >gv
+vnoremap < <gv
+ 
+" escape insert mode
+inoremap jk <Esc>
+
+" refactor this in visual mode
+vnoremap <Leader>vp :action Refactorings.QuickListPopupAction<CR>
+nnoremap <Leader>vp :action Refactorings.QuickListPopupAction<CR>
+
+
+" copy on 
+nnoremap <leader>Y "+Y
+nnoremap <leader>y "+y
+vnoremap <leader>y "+y
+
+nnoremap <C-c> :action HideAllWindows<CR>
+
+" cmd-> alt on windows
+if has('mac')
+    nnoremap <D-k> :action MoveLineUp<cr>
+    nnoremap <D-j> :action MoveLineDown<cr>
+    vnoremap <D-k> :action MoveLineUp<cr>
+    vnoremap <D-j> :action MoveLineDown<cr>
+else
+    nnoremap <M-k> :action MoveLineUp<cr>
+    vnoremap <M-k> :action MoveLineUp<cr>
+    nnoremap <M-j> :action MoveLineDown<cr>
+    vnoremap <M-j> :action MoveLineDown<cr>
+endif
