@@ -21,6 +21,8 @@ map Q gq
 Plug 'machakann/vim-highlightedyank'
 " Commentary plugin
 Plug 'tpope/vim-commentary'
+" Surround plugn
+Plug 'tpope/vim-surround'
 
 
 "" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
@@ -36,37 +38,41 @@ let mapleader = " "
 set nu
 set relativenumber
 set commentary
- 
+
 nmap gd <Action>(GotoDeclaration)
 nmap gt <Action>(GotoTypeDeclaration)
 nmap gi <Action>(GotoImplementation)
 nmap gr <Action>(FindUsages)
 nmap ge <Action>(ReSharperGotoNextErrorInSolution)
- 
+
 nmap <leader>rn <Action>(RenameElement)
 nmap <leader>ca <Action>(ShowIntentionActions)
+vmap <leader>ca <Action>(ShowIntentionActions)
 nmap K <Action>(ShowHoverInfo)
 nmap <leader>f <Action>(ReformatCode)
-nmap <leader>pv <Action>(GotoFile)
-nmap <leader>pf <Action>(FindInPath)
+nmap <leader>sf <Action>(GotoFile)
+nmap <leader>sg <Action>(FindInPath)
+vmap <leader>f <Action>(ReformatCode)
+vmap <leader>sf <Action>(GotoFile)
+vmap <leader>sg <Action>(FindInPath)
 
 nmap <leader>pp <Action>(ViewNavigationBar)
 nmap <leader>nf <Action>(NewElement)
- 
+
 nmap <leader>of <action>(FileStructurePopup)
- 
+
 nmap <leader>rd <Action>(Debug)
-nmap <leader>c <Action>(Stop)
-nmap <leader>sr <Action>(RebuildSolutionAction)
- 
+nmap <leader>rx <Action>(Stop)
+nmap <leader>rs <Action>(RebuildSolutionAction)
+
 " page down && center cursor
 nnoremap <C-U> <C-U>zz
 nnoremap <C-D> <C-D>zz
- 
+
 " indent and stay in visual
 vnoremap > >gv
 vnoremap < <gv
- 
+
 " escape insert mode
 inoremap jk <Esc>
 
@@ -75,12 +81,29 @@ vnoremap <Leader>vp :action Refactorings.QuickListPopupAction<CR>
 nnoremap <Leader>vp :action Refactorings.QuickListPopupAction<CR>
 
 
-" copy on 
+" copy on
 nnoremap <leader>Y "+Y
 nnoremap <leader>y "+y
 vnoremap <leader>y "+y
 
-nnoremap <C-c> :action HideAllWindows<CR>
+nmap <leader>ww <Action>(HideAllWindows)
+nnoremap <leader>vb <C-v>
+
+set ideavimsupport=
+set ideaeditor=
+sethandler <Tab> i:ide n:vim
+sethandler <S-Enter> a:ide
+if has('mac')
+    sethandler <D-c> a:ide
+    sethandler <D-v> a:ide
+    sethandler <D-x> a:ide
+else
+    sethandler <C-c> a:ide
+    sethandler <C-v> a:ide
+    sethandler <C-x> a:ide
+endif
+nnoremap <leader>xo :action CloseAllEditorsButActive<CR>
+nnoremap <C-w>q :action CloseContent<CR>
 
 " cmd-> alt on windows
 if has('mac')
@@ -94,3 +117,42 @@ else
     nnoremap <M-j> :action MoveLineDown<cr>
     vnoremap <M-j> :action MoveLineDown<cr>
 endif
+
+nnoremap <C-w>\ :action MoveTabRight<CR>
+nnoremap <C-w>- :action MoveTabDown<CR>
+sethandler <C-k> i:ide
+nnoremap J :action QuickImplementations<cr>
+nnoremap <C-w>L :action MoveTabRight<CR>
+nnoremap <C-w>H :action MoveTabLeft<CR>
+
+" Navigate to Related Symbol (Template/Style/Component)
+" This triggers the popup mentioned above
+nnoremap <leader>gr :action GotoRelated<CR>
+
+" If you want direct mapping to specific parts:
+nnoremap <leader>at :action GotoAngularTemplate<CR>
+nnoremap <leader>ac :action GotoAngularComponent<CR>
+
+" Global marks and Rider bookmarks
+set ideamarks
+nmap <leader>ml <Action>(ShowBookmarks)
+nnoremap <leader>md :delmarks A-Z<CR>
+
+" Rider debugger (Normal mode)
+nmap <leader>rc <Action>(RunToCursor)
+nmap <leader>db <Action>(ToggleLineBreakpoint)
+nmap <leader>dB <Action>(EditBreakpoint)
+nmap <leader>dl <Action>(ViewBreakpoints)
+nmap <leader>dm <Action>(XDebugger.MuteBreakpoints)
+nmap <leader>dc <Action>(Resume)
+
+" Debugger stepping. Leave insert and selection shortcuts to Rider.
+sethandler <C-,> n:vim i:ide v:ide
+sethandler <C-.> n:vim i:ide v:ide
+sethandler <C-/> n:vim i:ide v:ide
+nmap <C-,> <Action>(StepOut)
+nmap <C-.> <Action>(StepOver)
+nmap <C-/> <Action>(StepInto)
+nmap <leader>do <Action>(StepOut)
+nmap <leader>dn <Action>(StepOver)
+nmap <leader>di <Action>(StepInto)
