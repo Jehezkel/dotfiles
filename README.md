@@ -1,10 +1,15 @@
 # Dotfiles
 
-## Zsh na macOS
+## Zsh: macOS i Ubuntu / WSL
 
-`zsh/.zshrc` ładuje `~/.zshrc_aliases`. Plik `zsh/.zshrc_aliases` zawiera aliasy i funkcję `explorer`: `control` otwiera ustawienia, `taskmgr` Monitor aktywności, `explorer` katalog domowy, `explorer .` bieżący katalog, a `obsidian` uruchamia Obsidiana.
+- `zsh/.zshrc` zawiera ustawienia wspólne i wybiera konfigurację według systemu.
+- `zsh/.zshrc_aliases` zawiera wspólne aliasy, obecnie `k`.
+- `zsh/.zshrc_macos` jest ładowany wyłącznie na macOS. Zawiera skróty `control`, `taskmgr`, `explorer`, `obsidian`, `clip`, `rd` i `rid`, a także lokalne ścieżki aplikacji.
+- Na Linuksie można opcjonalnie umieścić własne ustawienia w `~/.zshrc_linux_local`. Plik ten nie należy do repozytorium.
 
-Aby korzystać ze zmian z repozytorium, po zachowaniu istniejącego pliku `~/.zshrc_aliases` utwórz dowiązanie do `~/dotfiles/zsh/.zshrc_aliases` albo skopiuj plik; kopię trzeba aktualizować ręcznie. W istniejącej sesji wczytaj go przez `source ~/.zshrc_aliases`.
+Na każdym systemie sklonuj repozytorium i po zachowaniu istniejącego `~/.zshrc` utwórz symlink do `~/dotfiles/zsh/.zshrc`. Symlink jest istotny: konfiguracja odnajduje pozostałe pliki względem rzeczywistej ścieżki `.zshrc`. Wymagane narzędzia instaluj osobno; integracje Oh My Zsh, nvm, Angular CLI, Go i zoxide są ładowane tylko wtedy, gdy są dostępne.
+
+Stary `~/.zshrc_aliases` nie jest już ładowany automatycznie. Jeśli zawiera dodatkowe własne ustawienia, przenieś wspólne do `zsh/.zshrc_aliases`, a ustawienia systemowe do właściwego pliku. Po zmianach uruchom nową sesję Zsh.
 
 ## Rider na Windows
 

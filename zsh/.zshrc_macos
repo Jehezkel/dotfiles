@@ -1,0 +1,17 @@
+# Settings used only on macOS.
+VSCODE=/Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin
+export PATH="$VSCODE:$PATH"
+
+alias clip=pbcopy
+alias rd='open -a Rider .'
+alias rid='open -a rider .'
+alias control='open -a "System Settings"'
+alias taskmgr='open -a "Activity Monitor"'
+alias obsidian='open -a Obsidian'
+explorer() {
+  open "${1:-$HOME}"
+}
+
+### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
+export PATH="/Users/ezechiel/.rd/bin:$PATH"
+### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)

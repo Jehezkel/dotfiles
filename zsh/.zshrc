@@ -1,11 +1,16 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
-VSCODE=/Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin
-export PATH=$VSCODE:$PATH
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
-# load aliases
-. ~/.zshrc_aliases
+# Load shared and operating-system-specific settings from this repository.
+_dotfiles_zsh_dir=${${(%):-%x}:A:h}
+source "$_dotfiles_zsh_dir/.zshrc_aliases"
+if [[ "$OSTYPE" == darwin* ]]; then
+  source "$_dotfiles_zsh_dir/.zshrc_macos"
+elif [[ -r "$HOME/.zshrc_linux_local" ]]; then
+  source "$HOME/.zshrc_linux_local"
+fi
+unset _dotfiles_zsh_dir
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -75,7 +80,7 @@ ZSH_THEME="robbyrussell"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
 
-source $ZSH/oh-my-zsh.sh
+[[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
 # User configuration
 
@@ -103,16 +108,25 @@ export LANG=en_US.UTF-8
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 export NVM_DIR="$HOME/.nvm"
-  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+if [[ "$OSTYPE" == darwin* && -s /opt/homebrew/opt/nvm/nvm.sh ]]; then
+  source /opt/homebrew/opt/nvm/nvm.sh
+  [[ -s /opt/homebrew/opt/nvm/etc/bash_completion.d/nvm ]] && source /opt/homebrew/opt/nvm/etc/bash_completion.d/nvm
+elif [[ -s "$NVM_DIR/nvm.sh" ]]; then
+  source "$NVM_DIR/nvm.sh"
+  [[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
+fi
 
 
 
 # Load Angular CLI autocompletion.
-source <(ng completion script)
+if (( $+commands[ng] && $+functions[compdef] )); then
+  source <(ng completion script)
+fi
 
 ## AIR
-export PATH=$PATH:$(go env GOPATH)/bin
+if (( $+commands[go] )); then
+  export PATH="$PATH:$(go env GOPATH)/bin"
+fi
 ## colors for iterm
 case "$TERM" in
 	xterm)
@@ -125,11 +139,10 @@ case "$TERM" in
 		color_prompt=yes
 		;;
 esac
-alias rid="open -a rider ."
 
- eval "$(zoxide init zsh)"
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 
-[[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
+[[ "$TERM_PROGRAM" == "kiro" ]] && (( $+commands[kiro] )) && . "$(kiro --locate-shell-integration-path zsh)"
 
 export PATH=$PATH:~/.local/bin
 export EDITOR="nvim"
@@ -199,7 +212,3 @@ new-gbranch() {
 
   git checkout -b "$1" && git push -u origin "$1"
 }
-
-### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-export PATH="/Users/ezechiel/.rd/bin:$PATH"
-### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
