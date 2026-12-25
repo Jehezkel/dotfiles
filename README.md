@@ -11,6 +11,18 @@ Na każdym systemie sklonuj repozytorium i po zachowaniu istniejącego `~/.zshrc
 
 Stary `~/.zshrc_aliases` nie jest już ładowany automatycznie. Jeśli zawiera dodatkowe własne ustawienia, przenieś wspólne do `zsh/.zshrc_aliases`, a ustawienia systemowe do właściwego pliku. Po zmianach uruchom nową sesję Zsh.
 
+## PowerShell na Windows
+
+W `powershell/profile.ps1` przygotowano wspólne nazwy skrótów: `gst` uruchamia `git status` i przekazuje argumenty, `k` wywołuje `kubectl`, a `clip` jest aliasem `Set-Clipboard` (np. `"tekst" | clip`). `clip` ma pierwszeństwo przed systemowym `clip.exe` w tej sesji; plik wykonywalny pozostaje dostępny jako `clip.exe`. Do działania `gst` i `k` potrzebne są Git i kubectl w PATH.
+
+Aby włączyć ustawienia na Windows, w docelowym PowerShellu sprawdź `$PROFILE` i dodaj do istniejącego profilu poniższą linię, dostosowując ścieżkę, jeśli repozytorium jest w innym miejscu. Jeśli profil jeszcze nie istnieje, utwórz plik i katalog nadrzędny. Nie zastępuj istniejącego profilu.
+
+```powershell
+. (Join-Path $HOME 'dotfiles/powershell/profile.ps1')
+```
+
+Uruchom nową sesję. PowerShell 7 i Windows PowerShell mogą korzystać z różnych profili; sprawdź `$PROFILE` osobno w każdym używanym środowisku. Uruchamianie profili zależy od obowiązującej polityki wykonywania skryptów.
+
 ## Rider na Windows
 
 1. Uruchom Ridera. W **Settings → Plugins** włącz **IdeaVim**. Sprawdź w **Settings → Keymap**, czy jest bazowa mapa **VSCode**. Jeśli jej brakuje, doinstaluj **VSCode Keymap**. Zamknij Ridera.
