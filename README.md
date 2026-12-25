@@ -1,5 +1,11 @@
 # Dotfiles
 
+## Zsh na macOS
+
+`zsh/.zshrc` ładuje `~/.zshrc_aliases`. Plik `zsh/.zshrc_aliases` zawiera aliasy i funkcję `explorer`: `control` otwiera ustawienia, `taskmgr` Monitor aktywności, `explorer` katalog domowy, `explorer .` bieżący katalog, a `obsidian` uruchamia Obsidiana.
+
+Aby korzystać ze zmian z repozytorium, po zachowaniu istniejącego pliku `~/.zshrc_aliases` utwórz dowiązanie do `~/dotfiles/zsh/.zshrc_aliases` albo skopiuj plik; kopię trzeba aktualizować ręcznie. W istniejącej sesji wczytaj go przez `source ~/.zshrc_aliases`.
+
 ## Rider na Windows
 
 1. Uruchom Ridera. W **Settings → Plugins** włącz **IdeaVim**. Sprawdź w **Settings → Keymap**, czy jest bazowa mapa **VSCode**. Jeśli jej brakuje, doinstaluj **VSCode Keymap**. Zamknij Ridera.

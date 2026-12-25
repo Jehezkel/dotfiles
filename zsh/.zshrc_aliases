@@ -1,0 +1,11 @@
+alias clip=pbcopy
+alias rd='open -a Rider .'
+alias k=kubectl
+
+# Windows-style shortcuts for macOS
+alias control='open -a "System Settings"'
+alias taskmgr='open -a "Activity Monitor"'
+alias obsidian='open -a Obsidian'
+explorer() {
+  open "${1:-$HOME}"
+}

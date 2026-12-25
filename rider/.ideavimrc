@@ -18,17 +18,13 @@ map Q gq
 " --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
 
 " Highlight copied text
-Plug 'machakann/vim-highlightedyank'
 " Commentary plugin
-Plug 'tpope/vim-commentary'
 " Surround plugn
-Plug 'tpope/vim-surround'
 
 
 "" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
 "" Map \r to the Reformat Code action
 "map \r <Action>(ReformatCode)
-
 "" Map <leader>d to start debug
 "map <leader>d <Action>(Debug)
 
@@ -38,6 +34,10 @@ let mapleader = " "
 set nu
 set relativenumber
 set commentary
+set surround
+set highlightedyank
+set which-key
+set timeoutlen=3000
 
 nmap gd <Action>(GotoDeclaration)
 nmap gt <Action>(GotoTypeDeclaration)
@@ -89,8 +89,6 @@ vnoremap <leader>y "+y
 nmap <leader>ww <Action>(HideAllWindows)
 nnoremap <leader>vb <C-v>
 
-set ideavimsupport=
-set ideaeditor=
 sethandler <Tab> i:ide n:vim
 sethandler <S-Enter> a:ide
 if has('mac')
@@ -121,7 +119,6 @@ endif
 nnoremap <C-w>\ :action MoveTabRight<CR>
 nnoremap <C-w>- :action MoveTabDown<CR>
 sethandler <C-k> i:ide
-nnoremap J :action QuickImplementations<cr>
 nnoremap <C-w>L :action MoveTabRight<CR>
 nnoremap <C-w>H :action MoveTabLeft<CR>
 
@@ -156,3 +153,57 @@ nmap <C-/> <Action>(StepInto)
 nmap <leader>do <Action>(StepOut)
 nmap <leader>dn <Action>(StepOver)
 nmap <leader>di <Action>(StepInto)
+
+" Terminal tool window
+nmap <leader>t <Action>(ActivateTerminalToolWindow)
+
+" Project tool window
+nmap <leader>e <Action>(ActivateProjectToolWindow)
+
+" Which-Key descriptions
+let g:WhichKeyDesc_group_r = "<leader>r Rename and run"
+let g:WhichKeyDesc_group_c = "<leader>c Code actions"
+let g:WhichKeyDesc_group_s = "<leader>s Search"
+let g:WhichKeyDesc_group_p = "<leader>p Navigation"
+let g:WhichKeyDesc_group_n = "<leader>n New"
+let g:WhichKeyDesc_group_o = "<leader>o Open"
+let g:WhichKeyDesc_group_v = "<leader>v Visual and refactor"
+let g:WhichKeyDesc_group_w = "<leader>w Windows"
+let g:WhichKeyDesc_group_x = "<leader>x Close"
+let g:WhichKeyDesc_group_g = "<leader>g Go to"
+let g:WhichKeyDesc_group_a = "<leader>a Angular"
+let g:WhichKeyDesc_group_m = "<leader>m Marks"
+let g:WhichKeyDesc_group_d = "<leader>d Debugger"
+let g:WhichKeyDesc_cmd_Y = "<leader>Y Yank line to clipboard"
+let g:WhichKeyDesc_cmd_ac = "<leader>ac Angular component"
+let g:WhichKeyDesc_cmd_at = "<leader>at Angular template"
+let g:WhichKeyDesc_cmd_ca = "<leader>ca Intention actions"
+let g:WhichKeyDesc_cmd_dB = "<leader>dB Edit breakpoint"
+let g:WhichKeyDesc_cmd_db = "<leader>db Toggle breakpoint"
+let g:WhichKeyDesc_cmd_dc = "<leader>dc Resume"
+let g:WhichKeyDesc_cmd_di = "<leader>di Step into"
+let g:WhichKeyDesc_cmd_dl = "<leader>dl View breakpoints"
+let g:WhichKeyDesc_cmd_dm = "<leader>dm Mute breakpoints"
+let g:WhichKeyDesc_cmd_dn = "<leader>dn Step over"
+let g:WhichKeyDesc_cmd_do = "<leader>do Step out"
+let g:WhichKeyDesc_cmd_e = "<leader>e Project"
+let g:WhichKeyDesc_cmd_f = "<leader>f Reformat code"
+let g:WhichKeyDesc_cmd_gr = "<leader>gr Go to related"
+let g:WhichKeyDesc_cmd_md = "<leader>md Delete global marks"
+let g:WhichKeyDesc_cmd_ml = "<leader>ml Show bookmarks"
+let g:WhichKeyDesc_cmd_nf = "<leader>nf New element"
+let g:WhichKeyDesc_cmd_of = "<leader>of File structure"
+let g:WhichKeyDesc_cmd_pp = "<leader>pp Show navigation bar"
+let g:WhichKeyDesc_cmd_rc = "<leader>rc Run to cursor"
+let g:WhichKeyDesc_cmd_rd = "<leader>rd Debug"
+let g:WhichKeyDesc_cmd_rn = "<leader>rn Rename"
+let g:WhichKeyDesc_cmd_rs = "<leader>rs Rebuild solution"
+let g:WhichKeyDesc_cmd_rx = "<leader>rx Stop"
+let g:WhichKeyDesc_cmd_sf = "<leader>sf Find file"
+let g:WhichKeyDesc_cmd_sg = "<leader>sg Find in files"
+let g:WhichKeyDesc_cmd_t = "<leader>t Terminal"
+let g:WhichKeyDesc_cmd_vb = "<leader>vb Block selection"
+let g:WhichKeyDesc_cmd_vp = "<leader>vp Refactor menu"
+let g:WhichKeyDesc_cmd_ww = "<leader>ww Hide tool windows"
+let g:WhichKeyDesc_cmd_xo = "<leader>xo Close other editors"
+let g:WhichKeyDesc_cmd_y = "<leader>y Yank to clipboard"

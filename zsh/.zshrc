@@ -135,6 +135,8 @@ export PATH=$PATH:~/.local/bin
 export EDITOR="nvim"
 export VISUAL="nvim"
 bindkey -v
+bindkey -M viins '^R' history-incremental-search-backward
+bindkey -M emacs '^R' history-incremental-search-backward
 
 autoload -Uz edit-command-line
 zle -N edit-command-line
@@ -197,3 +199,7 @@ new-gbranch() {
 
   git checkout -b "$1" && git push -u origin "$1"
 }
+
+### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
+export PATH="/Users/ezechiel/.rd/bin:$PATH"
+### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
