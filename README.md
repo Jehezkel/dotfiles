@@ -13,7 +13,7 @@ Stary `~/.zshrc_aliases` nie jest już ładowany automatycznie. Jeśli zawiera d
 
 ## PowerShell na Windows
 
-W `powershell/profile.ps1` przygotowano wspólne nazwy skrótów: `gst` uruchamia `git status` i przekazuje argumenty, `k` wywołuje `kubectl`, a `clip` jest aliasem `Set-Clipboard` (np. `"tekst" | clip`). `clip` ma pierwszeństwo przed systemowym `clip.exe` w tej sesji; plik wykonywalny pozostaje dostępny jako `clip.exe`. Do działania `gst` i `k` potrzebne są Git i kubectl w PATH.
+W `powershell/profile.ps1` przygotowano wspólne nazwy skrótów: skróty Git zgodne z wybranymi aliasami Oh My Zsh (`gst`, `gss`, `gco`, `gpsup`, `gd`, `gds`, `gcmsg`, `gstl`, `gsts`, `gstaa`, `gstp`, `gstu`, `gmc`, `gma`) przekazują argumenty do Gita, `k` wywołuje `kubectl`, a `clip` jest aliasem `Set-Clipboard` (np. `"tekst" | clip`). `clip` ma pierwszeństwo przed systemowym `clip.exe` w tej sesji; plik wykonywalny pozostaje dostępny jako `clip.exe`. Do działania skrótów potrzebne są odpowiednio Git i kubectl w PATH. PowerShellowe `gcm`, `gl`, `gp` i `gm` pozostają bez zmian, ponieważ są wbudowanymi aliasami; użyj odpowiednio `git checkout main`, `git pull`, `git push` i `git merge`. Funkcje profilu mogą przesłonić istniejące funkcje o tych samych nazwach — przed podłączeniem porównaj je z własnym profilem Windows.
 
 Aby włączyć ustawienia na Windows, w docelowym PowerShellu sprawdź `$PROFILE` i dodaj do istniejącego profilu poniższą linię, dostosowując ścieżkę, jeśli repozytorium jest w innym miejscu. Jeśli profil jeszcze nie istnieje, utwórz plik i katalog nadrzędny. Nie zastępuj istniejącego profilu.
 
